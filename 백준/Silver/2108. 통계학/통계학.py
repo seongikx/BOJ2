@@ -25,37 +25,20 @@ mode = []
 mode_cnt = 0
 cnt = 1
 
-if n == 1 :
-  print(num[0])
-else :
-  for i in range(n-1): 
-    if num[i] == num[i+1] :
-      cnt = cnt + 1
-      if i == n-2:
-        if mode_cnt < cnt :
-          mode.clear()
+for i in range(1, n + 1):
+    if i == n or num[i] != num[i-1]:
+      if mode_cnt < cnt:
           mode_cnt = cnt
-          mode.append(num[i])
-        elif mode_cnt == cnt :
-          mode.append(num[i])
-          cnt = 1
-    else :
-      if mode_cnt < cnt :
-        mode.clear()
-        mode_cnt = cnt
-        mode.append(num[i])
-        cnt = 1
-      elif mode_cnt == cnt :
-        mode.append(num[i])
-        cnt = 1
-      elif mode_cnt > cnt :
-        cnt = 1
-  if(len(mode) > 1) :
-    print(mode[1])
-  elif mode_cnt < cnt :
-    print(num[n-1])
-  else :
-    print(mode[0])
+          mode = [num[i-1]]
+      elif mode_cnt == cnt:
+          mode.append(num[i-1])
+      cnt = 1
+    else:
+        cnt += 1
+if(len(mode) > 1) :
+  print(mode[1])
+else :
+  print(mode[0])
 
 #범위
-print(num[n-1] - num[0])
+print(num[-1] - num[0])
