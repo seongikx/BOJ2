@@ -4,29 +4,35 @@ input = sys.stdin.readline
 
 t = int(input())
 
-for i in range(t) :
-
-  n = []
+for _ in range(t) :
   m = int(input())
-  if m > 10 :
-    for i in range(m//10+1) :
-      n.extend(map(int,input().split()))
-  else :
-    n = list(map(int,input().split()))
-  #hq.heapify(n)
+  n = []
 
-  a = []
-  res = []
+  for _ in range((m+9) // 10) :
+    n.extend(map(int,input().split()))
+
+    left = []
+    right = []
+    res = []
+
   for j in range(m) :
-    a.append(n[j])
-    a.sort()
-    if (j+1) % 2 == 1:
-      res.append(a[(j//2+1)-1])
-  if len(res) > 10 :
-    print(len(res))
-    for i in range(0,len(res),10) :
-      print(*res[i:i+10])
-  else :
-    print(len(res))
-    print(*res)
-      
+    x = n[j]
+
+    if len(left) == len(right) :
+      hq.heappush(left,-x)
+    else :
+      hq.heappush(right,x)
+
+    if right and -left[0] > right[0]:
+      a = -hq.heappop(left)
+      b = hq.heappop(right)
+
+      hq.heappush(left,-b)
+      hq.heappush(right,a)
+
+    if j%2 == 0 :
+      res.append(-left[0])
+
+  print(len(res))
+  for i in range(0,len(res),10) :
+    print(*res[i:i+10])
