@@ -1,15 +1,14 @@
 import sys
-from collections import deque
 import heapq as hq
 input = sys.stdin.readline
 
 n = int(input())
-a = []
-arr = sorted(list(map(int, input().split())),reverse=True)
 
-for i in range(1,n) :
-  a = list(map(int, input().split()))
-  for j in range (n):
-    arr.append(a[j])
-  arr = sorted(arr,reverse=True)[:n]
-print(arr[-1])
+a = list(map(int,input().split()))
+hq.heapify(a)
+
+for i in range(n-1) :
+  for j in map(int,input().split()):
+    if j > a[0] :
+      hq.heapreplace(a, j)
+print(a[0])
